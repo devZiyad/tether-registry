@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build outputs (the registry index is built in CI, not committed)
+build/
+dist/
+target/
+
+# Local files
+.claude/settings.local.json
+CLAUDE.local.md
