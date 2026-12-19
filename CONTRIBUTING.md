@@ -15,4 +15,6 @@ here too. In short:
   **MPL-2.0**. By contributing you agree your contribution is under that license.
 - Only submit save locations, formats, hashes and identifiers you have **verified yourself**. Do not guess.
 - Never include real user saves, credentials or account data. Test saves must be synthetic.
-- Every profile must pass JSON Schema validation (CI check, added once the schemas exist).
+- Every profile must pass validation. CI runs it on every push and pull request; see "Validation" in the
+  [README](README.md) to run it locally. The schema lives in the app repo (`registry-schema`), and CI uses a
+  pinned tag of it (`TETHER_REF` in `.github/workflows/validate.yml`). Bumping that pin is its own commit.

@@ -3,9 +3,8 @@
 Community-maintained game profiles and save transforms for [Tether](https://github.com/devZiyad/tether),
 an open-source Android app that handles saves, playtime and achievements on Android handhelds.
 
-> **Status: Phase 0 skeleton.** There are no profiles or transforms yet, and the JSON Schemas are
-> not defined yet (they arrive in Tether's Phase 1 as `registry-schema`). Nothing here is
-> usable by the app yet.
+> **Status: early.** There are no profiles or transforms yet. The profile schema and validator exist (see
+> [Validation](#validation)), but the app only uses profiles once they are published as a `registry.json`.
 
 ## Layout
 
@@ -18,8 +17,25 @@ A profile describes how to recognise a game (Steam appId, Switch titleId, ROM ha
 runner keeps its saves, and which transforms convert between save formats. See SPEC sections 2 and 4 in the
 [Tether repository](https://github.com/devZiyad/tether/blob/main/docs/SPEC.md) for the model.
 
-Profiles must be validated against the JSON Schema in CI before they are merged. Never invent save formats or
-hashes: only submit data you have verified.
+Never invent save formats or hashes: only submit data you have verified.
+
+## Validation
+
+The JSON Schema and the validator are owned by the app repo, in its `registry-schema` module
+([schema file](https://github.com/devZiyad/tether/blob/main/registry-schema/src/main/resources/schemas/game-profile.schema.json)).
+This repo does not keep a copy. Besides the schema it checks that `gameId` equals the file name and that no
+identity (ROM hash, title ID, ...) is claimed by two profiles.
+
+CI (`.github/workflows/validate.yml`) checks out the app repo at a **pinned tag** (`TETHER_REF` in that file)
+and runs the validator on `games/` for every push and pull request. The pin is bumped deliberately, in its own
+commit, so a change in the app repo cannot silently change what is accepted here.
+
+To validate locally, with `tether` checked out next to this repo:
+
+```
+cd ../tether
+./gradlew :registry-schema:run --args="validate ../tether-registry/games"
+```
 
 ## Cloning
 
