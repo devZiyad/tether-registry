@@ -3,28 +3,38 @@
 Community-maintained game profiles and save transforms for [Tether](https://github.com/devZiyad/tether),
 an open-source Android app that handles saves, playtime and achievements on Android handhelds.
 
-> **Status: early.** There are no profiles or transforms yet. The profile schema and validator exist (see
-> [Validation](#validation)), but the app only uses profiles once they are published as a `registry.json`.
+> **Status: early.** Two runner profiles (Peanuts Native, RetroArch) and two game profiles exist; there are no
+> transforms yet. The app only uses profiles once they are published as a `registry.json`.
 
 ## Layout
 
 ```
-games/        one JSON profile per game: games/<gameId>.json   (CC-BY-SA-4.0)
-transforms/   WASM save-transform modules and their sources    (MPL-2.0)
+runners/      one JSON profile per runner: runners/<runnerId>.json (CC-BY-SA-4.0)
+games/        one JSON profile per game:   games/<gameId>.json     (CC-BY-SA-4.0)
+transforms/   WASM save-transform modules and their sources        (MPL-2.0)
 ```
 
-A profile describes how to recognise a game (Steam appId, Switch titleId, ROM hash, ...), where each
-runner keeps its saves, and which transforms convert between save formats. See SPEC sections 2 and 4 in the
-[Tether repository](https://github.com/devZiyad/tether/blob/main/docs/SPEC.md) for the model.
+A **runner profile** says how one runner (an emulator, a port, Peanuts Native, ...) lays out its saves: which
+files belong to a game's save set, which are working copies to ignore, how to get the game's identity from the
+folder layout, and which files signal that the game is in use. All of this is data; the Tether app has no
+runner-specific code. A **game profile** says how to recognise a game (Steam appId, Switch titleId, ROM hash, ...),
+which runners have it, and which transforms convert between save formats. See SPEC sections 2 and 4 in the
+[Tether repository](https://github.com/devZiyad/tether/blob/main/docs/SPEC.md) and ADR 0004 for the model.
+
+Regular expressions in runner profiles are [RE2](https://github.com/google/re2/wiki/Syntax) (no backreferences,
+no lookaround), so a profile can never make the app hang. Named groups are written `(?<name>...)`.
 
 Never invent save formats or hashes: only submit data you have verified.
 
 ## Validation
 
-The JSON Schema and the validator are owned by the app repo, in its `registry-schema` module
-([schema file](https://github.com/devZiyad/tether/blob/main/registry-schema/src/main/resources/schemas/game-profile.schema.json)).
-This repo does not keep a copy. Besides the schema it checks that `gameId` equals the file name and that no
-identity (ROM hash, title ID, ...) is claimed by two profiles.
+The JSON Schemas ([game](https://github.com/devZiyad/tether/blob/main/registry-schema/src/main/resources/schemas/game-profile.schema.json),
+[runner](https://github.com/devZiyad/tether/blob/main/registry-schema/src/main/resources/schemas/runner-profile.schema.json))
+and the validator are owned by the app repo, in its `registry-schema` module. This repo does not keep a copy.
+Besides the schemas it checks that `gameId` / `runnerId` equal the file name, that no identity (ROM hash, title ID,
+...) is claimed by two game profiles, that every runner profile compiles (valid RE2 patterns, templates that only
+use groups the rules define), and that a game location naming a runner without a dot in its id refers to an existing
+runner profile (Android package names contain a dot and need no runner profile).
 
 CI (`.github/workflows/validate.yml`) checks out the app repo at a **pinned tag** (`TETHER_REF` in that file)
 and runs the validator on `games/` for every push and pull request. The pin is bumped deliberately, in its own
@@ -34,7 +44,7 @@ To validate locally, with `tether` checked out next to this repo:
 
 ```
 cd ../tether
-./gradlew :registry-schema:run --args="validate ../tether-registry/games"
+./gradlew :registry-schema:run --args="validate ../tether-registry"
 ```
 
 ## Cloning
