@@ -16,7 +16,8 @@ env:
   # The validator lives in the app repo (module :registry-schema). We check out a PINNED TAG so a change in
   # the app repo can never silently change what this repo accepts. Bumping this is a deliberate commit:
   # "chore(ci): pin tether validator to vX.Y.Z".
-  TETHER_REF: v0.2.0
+  # v0.3.0 is the first tag that knows the optional runner `packages` field.
+  TETHER_REF: v0.3.0
 
 jobs:
   validate:
