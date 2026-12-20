@@ -24,6 +24,11 @@ which runners have it, and which transforms convert between save formats. See SP
 Regular expressions in runner profiles are [RE2](https://github.com/google/re2/wiki/Syntax) (no backreferences,
 no lookaround), so a profile can never make the app hang. Named groups are written `(?<name>...)`.
 
+A runner profile may list the Android package name(s) of the runner's app in `packages`. Tether uses them to
+notice when the runner is opened and closed (so it can sync around a play session) and to forward "sync then launch"
+requests only to known apps. List a package only if you have seen it on a device (for example with
+`adb shell pm list packages`); one package may belong to one runner only.
+
 Never invent save formats or hashes: only submit data you have verified.
 
 ## Validation

@@ -2,6 +2,7 @@
   "runnerId": "peanuts-native",
   "name": "Peanuts Native",
   "suggestedFolder": "Penuts/Saves",
+  "packages": ["dev.nxnative.android.peanuts"],
   "format": "peanuts-native",
   "unit": {
     "key": "{id|lower}",
