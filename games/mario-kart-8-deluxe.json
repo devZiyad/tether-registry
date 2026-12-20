@@ -1,0 +1,9 @@
+{
+  "gameId": "mario-kart-8-deluxe",
+  "name": "Mario Kart 8 Deluxe",
+  "identities": { "switchTitleId": "0100152000022000" },
+  "locations": [
+    { "runner": "peanuts-native", "format": "peanuts-native", "files": ["userdata.dat"] }
+  ],
+  "notes": "Title ID and save file name verified by the maintainer on a device running Peanuts Native. `files` is diagnostic only; what is synced is decided by the runner profile."
+}

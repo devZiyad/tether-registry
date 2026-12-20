@@ -1,0 +1,9 @@
+{
+  "gameId": "hollow-knight",
+  "name": "Hollow Knight",
+  "identities": { "switchTitleId": "0100633007D48000" },
+  "locations": [
+    { "runner": "peanuts-native", "format": "peanuts-native", "files": ["user1.dat", "shared.dat"] }
+  ],
+  "notes": "Title ID and save file names verified by the maintainer on a device running Peanuts Native. `files` is diagnostic only; what is synced is decided by the runner profile."
+}
