@@ -4,14 +4,18 @@
 # app's prefilled link (GameRequestLink in the tether repo): do not rename them without changing the app.
 name: Game request
 description: Ask for a game's save locations to be added to the registry.
-title: "Game request: "
+title: "[Request] "
 labels: ["game-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks. A volunteer turns a request into a game profile and checks it on a real device, so the more you
-        can tell us the faster this goes. **Do not attach or paste real saves, account names, tokens or keys.**
+        Thanks. **Search the [open requests](https://github.com/devZiyad/tether-registry/issues?q=is%3Aopen+label%3Agame-request)
+        first** (titles end with the Steam app id). If the game is already there, react with 👍 on it instead of
+        opening another request or commenting "+1".
+
+        A volunteer turns a request into a game profile and checks it on a real device, so the more you
+        can tell us the faster this goes. Please start the title with `[Request] Game name (Steam app id)`. **Do not attach or paste real saves, account names, tokens or keys.**
         Only write what you checked yourself. Write "unknown" for anything you do not know.
   - type: input
     id: game_name

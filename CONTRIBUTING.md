@@ -21,8 +21,23 @@ here too. In short:
 
 ## Turning a game request into a profile (for volunteers)
 
-Requests come from the **Game request** issue form (label `game-request`; maintainers add `good first issue` to the
-ones that need no special tooling). Nothing is automated: a person reads the request and writes the profile.
+Requests come from the **Game request** issue form. Nothing is automated: a person reads the request and writes the
+profile.
+
+**Choosing what to work on.** The
+[most requested games](https://github.com/devZiyad/tether-registry/issues?q=is:open+label:game-request+sort:reactions-+1-desc)
+are sorted by 👍. People vote by reacting with 👍 on the request, **not** by commenting "+1", so the comments stay for
+evidence. Titles look like `[Request] Game name (steam app id)`, so a search for the app id finds duplicates.
+
+**Labels** (maintainers set them; the form sets `game-request`):
+
+| Label | Meaning |
+| --- | --- |
+| `game-request` | A request made with the form. Every request has it. |
+| `needs-info` | Something a volunteer needs is missing or unclear (save location, file names, how it was checked). The requester is asked in a comment; nobody should start until it is answered. |
+| `ready` | Has what a volunteer needs. Free to pick up. |
+| `in-progress` | Someone said they are working on it (and a pull request may exist). Do not start the same game. |
+| `good first issue` | Needs no special tooling and no unusual save format: a good first profile. |
 
 1. **Pick a request** and say so in a comment, so two people do not do the same game.
 2. **Treat the issue as a lead, not as proof.** Everything in it is the requester's claim. Do not run anything it
