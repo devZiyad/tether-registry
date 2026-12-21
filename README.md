@@ -31,6 +31,14 @@ requests only to known apps. List a package only if you have seen it on a device
 
 Never invent save formats or hashes: only submit data you have verified.
 
+## Requesting a game
+
+Missing a game? Search the [open requests](https://github.com/devZiyad/tether-registry/issues?q=is:open+label:game-request)
+first (the Steam app id is in every title). If it is there, **react with 👍 instead of commenting "+1"**: reactions
+show which games people want most. If it is not, open a [new request](https://github.com/devZiyad/tether-registry/issues/new?template=game-request.yml).
+See the [**most requested games**](https://github.com/devZiyad/tether-registry/issues?q=is:open+label:game-request+sort:reactions-+1-desc).
+Anyone can then turn a request into a profile, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Validation
 
 The JSON Schemas ([game](https://github.com/devZiyad/tether/blob/main/registry-schema/src/main/resources/schemas/game-profile.schema.json),

@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: CC-BY-SA-4.0
+#
+# The form Tether opens (prefilled) from "Request this game". The ids `game_name` and `steam_app_id` are used by the
+# app's prefilled link (GameRequestLink in the tether repo): do not rename them without changing the app.
+name: Game request
+description: Ask for a game's save locations to be added to the registry.
+title: "[Request] "
+labels: ["game-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. **Search the [open requests](https://github.com/devZiyad/tether-registry/issues?q=is%3Aopen+label%3Agame-request)
+        first** (titles end with the Steam app id). If the game is already there, react with 👍 on it instead of
+        opening another request or commenting "+1".
+
+        A volunteer turns a request into a game profile and checks it on a real device, so the more you
+        can tell us the faster this goes. Please start the title with `[Request] Game name (Steam app id)`. **Do not attach or paste real saves, account names, tokens or keys.**
+        Only write what you checked yourself. Write "unknown" for anything you do not know.
+  - type: input
+    id: game_name
+    attributes:
+      label: Game name
+    validations:
+      required: true
+  - type: input
+    id: steam_app_id
+    attributes:
+      label: Steam app id (if the game is on Steam)
+      description: The number in the game's Steam store address.
+  - type: input
+    id: runner
+    attributes:
+      label: Runner, port or emulator, and its Android package name
+      description: For example an emulator, or the native port you play. The package name is in the app's info page.
+    validations:
+      required: true
+  - type: textarea
+    id: save_location
+    attributes:
+      label: Where the game keeps its saves
+      description: >-
+        A folder path, or "private / import-export" if the saves are inside the app's private storage and the app
+        only offers import and export.
+    validations:
+      required: true
+  - type: textarea
+    id: save_files
+    attributes:
+      label: Save file names
+      description: The names (or patterns such as slot1.dat) of the files that are the save. Names only, never the files.
+    validations:
+      required: true
+  - type: dropdown
+    id: steam_cloud
+    attributes:
+      label: Does the game use Steam Cloud?
+      options:
+        - "Yes"
+        - "No"
+        - "I do not know"
+    validations:
+      required: true
+  - type: textarea
+    id: verified
+    attributes:
+      label: How did you check this?
+      description: For example "I played, closed the game and watched which files changed on my device".
+    validations:
+      required: true
