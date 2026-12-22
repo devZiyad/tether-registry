@@ -1,16 +1,18 @@
 # Tether registry
 
 Community-maintained game profiles and save transforms for [Tether](https://github.com/devZiyad/tether),
-an open-source Android app that handles saves, playtime and achievements on Android handhelds.
+an open-source Android app that handles saves and playtime on Android handhelds.
 
 > **Status: early.** Two runner profiles (Peanuts Native, RetroArch) and two game profiles exist; there are no
 > transforms yet. The app only uses profiles once they are published as a `registry.json`.
+>
+> **The RetroArch profile is unverified:** it has only been tested with made-up files, not on a real device yet.
 
 ## Layout
 
 ```
-runners/      one JSON profile per runner: runners/<runnerId>.json (CC-BY-SA-4.0)
-games/        one JSON profile per game:   games/<gameId>.json     (CC-BY-SA-4.0)
+runners/      one JSON profile per runner: runners/<runnerId>.json (CC0-1.0)
+games/        one JSON profile per game:   games/<gameId>.json     (CC0-1.0)
 transforms/   WASM save-transform modules and their sources        (MPL-2.0)
 ```
 
@@ -74,8 +76,13 @@ workspace/
 
 | Path | License |
 |---|---|
-| Game profiles (`games/`) and all other data/docs | CC-BY-SA-4.0 ([`LICENSE`](LICENSE)) |
+| Profiles (`games/`, `runners/`) and all other data/docs | CC0-1.0 ([`LICENSE`](LICENSE)) |
 | Transform modules (`transforms/`) | MPL-2.0 ([`transforms/LICENSE`](transforms/LICENSE)) |
+
+Any app may use the data, for any purpose. **Credit is appreciated but not required**, for example "Save locations from
+the Tether registry" with a link to this repository.
+
+Until 2026-12-23 the data was published under CC-BY-SA-4.0. Copies from before the change stay under that license.
 
 Contributions use the Developer Certificate of Origin (`git commit -s`); there is no CLA.
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -11,8 +11,11 @@ here too. In short:
 
 ## Registry-specific rules
 
-- Game profiles (`games/<gameId>.json`) are licensed **CC-BY-SA-4.0**; transform modules (`transforms/`) are
-  **MPL-2.0**. By contributing you agree your contribution is under that license.
+- Profiles (`games/`, `runners/`) and all other data and docs are **CC0-1.0**: you give up your rights to them, and
+  anyone may use them without credit. Transform modules (`transforms/`) are **MPL-2.0**. By contributing you agree your
+  contribution is under that license.
+- **Do not copy data from other projects or lists**, not even with credit, unless it is CC0 or public domain. CC-BY,
+  CC-BY-SA and GPL data cannot go into this registry.
 - Only submit save locations, formats, hashes and identifiers you have **verified yourself**. Do not guess.
 - Never include real user saves, credentials or account data. Test saves must be synthetic.
 - Every profile must pass validation. CI runs it on every push and pull request; see "Validation" in the
